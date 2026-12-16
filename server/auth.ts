@@ -7,7 +7,7 @@ import { readSealed, seal, setCookie } from './cookies.js'
  * one-hour tokens, with which the browser talks to Drive by itself.
  */
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
-const SCOPES = ['openid', 'email', 'profile', DRIVE_SCOPE]
+const SCOPES = ['openid', 'email', DRIVE_SCOPE]
 const TOKEN_URL = 'https://oauth2.googleapis.com/token'
 
 const ATTEMPT = 'pokelist_attempt'

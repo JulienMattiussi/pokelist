@@ -92,6 +92,9 @@ export function DataScreen() {
           </a>
           . Pokelist n'est pas affilié à Nintendo, Creatures, GAME FREAK ou The Pokémon Company.
         </p>
+        <a className="text-sm text-muted underline" href="./confidentialite.html">
+          Confidentialité
+        </a>
       </section>
     </div>
   )

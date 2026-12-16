@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#cf1f28" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <title>Confidentialité - Pokelist</title>
+    <meta name="description" content="Les données utilisées par Pokelist, et ce qu'elle en fait." />
+  </head>
+  <body>
+    <header class="border-b-4 border-case-dark bg-case">
+      <div class="mx-auto max-w-prose px-4 py-3">
+        <a class="font-display text-2xl tracking-wide text-white" href="./">Pokelist</a>
+      </div>
+    </header>
+    <main
+      class="mx-auto grid max-w-prose gap-6 px-4 py-6 [&_section]:grid [&_section]:gap-2 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5 [&_h2]:text-xl [&_section_a]:text-owned [&_section_a]:underline"
+    >
+      <div>
+        <h1 class="text-3xl">Confidentialité</h1>
+        <p class="text-muted">Dernière mise à jour : 16 décembre 2026</p>
+      </div>
+      <p>
+        Pokelist est une application gratuite et personnelle pour suivre ses cartes Pokémon
+        possédées et recherchées. Elle n'a pas de base de données : tes cartes sont enregistrées sur
+        ton appareil et, si tu te connectes, dans ton propre Google Drive.
+      </p>
+      <section>
+        <h2>Sans compte</h2>
+        <p>
+          Pokelist fonctionne sans se connecter. Tes cartes et tes réglages restent alors dans ton
+          navigateur, sur ton appareil.
+        </p>
+      </section>
+      <section>
+        <h2>Avec un compte Google</h2>
+        <p>Si tu choisis de te connecter, Pokelist accède à :</p>
+        <ul>
+          <li>
+            <b>ton adresse e-mail et l'identifiant de ton compte Google</b>, pour savoir quelles
+            cartes sont les tiennes et afficher le compte connecté ;
+          </li>
+          <li>
+            <b>un seul fichier de ton Google Drive, pokelist.json</b>, que l'application crée pour y
+            enregistrer tes cartes et les retrouver sur tes autres appareils. L'autorisation
+            demandée ne donne accès qu'aux fichiers créés par Pokelist : tes autres fichiers lui
+            restent invisibles.
+          </li>
+        </ul>
+        <p>
+          Ces données ne servent qu'à cela. Elles ne sont ni vendues, ni transmises à des tiers, ni
+          utilisées pour de la publicité ou pour entraîner une intelligence artificielle. Tes cartes
+          vont directement de ton navigateur à ton Drive, sans passer par le serveur de Pokelist.
+        </p>
+      </section>
+      <section>
+        <h2>Cookies</h2>
+        <p>
+          Seule la connexion en utilise, il n'y a ni publicité ni mesure d'audience. Un cookie
+          temporaire sert pendant la connexion (10 minutes au plus). Un autre te garde connecté :
+          chiffré, il contient l'autorisation donnée par Google, ton identifiant et ton adresse
+          e-mail. Il expire après 180 jours sans utilisation, et il est supprimé quand tu te
+          déconnectes. Le serveur le lit pour renouveler l'accès à ton Drive, sans rien en
+          conserver.
+        </p>
+      </section>
+      <section>
+        <h2>Services utilisés</h2>
+        <p>
+          Comme tout site, ceux-ci reçoivent des informations techniques, dont ton adresse IP, quand
+          ton navigateur les contacte :
+        </p>
+        <ul>
+          <li>
+            <a href="https://vercel.com/legal/privacy-policy">Vercel</a>, qui héberge l'application
+            ;
+          </li>
+          <li>
+            <a href="https://policies.google.com/privacy?hl=fr">Google</a>, pour la connexion et
+            Drive, seulement si tu te connectes ;
+          </li>
+          <li>
+            <a href="https://tcgdex.dev">TCGdex</a>, qui fournit le catalogue et les images des
+            cartes. Il ne reçoit ni ton adresse e-mail ni ta collection.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Supprimer tes données</h2>
+        <p>
+          Tes données sont gardées tant que tu ne les supprimes pas. Pour tout effacer, commence par
+          te déconnecter de Pokelist sur tes appareils, puis :
+        </p>
+        <ul>
+          <li>supprime le fichier pokelist.json de ton Google Drive ;</li>
+          <li>
+            retire l'accès de Pokelist dans
+            <a href="https://myaccount.google.com/connections"
+              >les connexions de ton compte Google</a
+            >
+            ;
+          </li>
+          <li>
+            efface les données du site dans les réglages de ton navigateur, sur chaque appareil : se
+            déconnecter ne les efface pas.
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>
+          Pour toute question, ou pour exercer tes droits sur tes données :
+          <a href="mailto:pokelist@proton.me">pokelist@proton.me</a>. Tu peux aussi adresser une
+          réclamation à la <a href="https://www.cnil.fr">CNIL</a>.
+        </p>
+        <p>Si cette page change, la date en haut est mise à jour.</p>
+      </section>
+    </main>
+  </body>
+</html>

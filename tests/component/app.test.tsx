@@ -50,7 +50,9 @@ it('wants every missing version of a followed set, and of no other', async () =>
   await screen.findByText(/Aucune série recherchée/)
 
   navigate('/serie/sv03.5')
-  await user.click(await screen.findByRole('button', { name: 'Rechercher cette série' }))
+  await user.click(
+    await screen.findByRole('button', { name: 'Ajouter cette série aux recherchées' }),
+  )
   navigate('/recherchees')
   await screen.findByRole('heading', { name: 'Cartes recherchées' })
   // 1 version owned out of 8: the 7 others are wanted.
@@ -147,5 +149,9 @@ it('imports an export, and refuses another file', async () => {
   )
   expect(await screen.findByText(/importé et fusionné/)).toBeVisible()
   await user.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Possédées' }))
-  await waitFor(() => expect(screen.getByText('1 version possédée, 4 exemplaires')).toBeVisible())
+  await waitFor(() =>
+    expect(
+      screen.getByText(/^1 \/ \d+ versions possédées, \d+ cartes?, 4 exemplaires$/),
+    ).toBeVisible(),
+  )
 })

@@ -14,6 +14,12 @@ export default defineConfig({
       '@': resolve(import.meta.dirname, 'src'),
     },
   },
+  build: {
+    rollupOptions: {
+      // The privacy page is a plain one: Google has to read it without running the app.
+      input: ['index.html', 'confidentialite.html'],
+    },
+  },
   server: {
     port: 2525,
     strictPort: true,

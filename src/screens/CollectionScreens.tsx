@@ -1,6 +1,7 @@
 import { CardGrid } from '@/components/CardGrid'
 import { CardsTitle } from '@/components/CardsTitle'
 import { Checklist } from '@/components/Checklist'
+import { VersionCount } from '@/components/VersionCount'
 import { useCatalog, type Card } from '@/features/catalog'
 import { countOwned, countVersions, missingVariants, useCollection } from '@/features/collection'
 import { plural } from '@/lib/text'
@@ -10,7 +11,7 @@ import { paths } from '@/paths'
 
 export function OwnedScreen() {
   const [view, setView] = useView()
-  const { cardsById } = useCatalog()
+  const { cardsById, cardsBySet } = useCatalog()
   const { cards: entries } = useCollection()
   const owned = Object.values(entries).filter((entry) => countOwned(entry) > 0)
   const versions = owned.reduce((sum, entry) => sum + Object.keys(entry.owned).length, 0)
@@ -18,15 +19,23 @@ export function OwnedScreen() {
   const unknown = Object.entries(entries).filter(
     ([id, entry]) => countOwned(entry) > 0 && !cardsById.has(id),
   ).length
+  // Out of the sets shown below, not of the whole catalogue: the sum of their counts.
+  const started = [...cardsBySet.values()]
+    .filter((cards) => cards.some(({ id }) => countOwned(entries[id]) > 0))
+    .flat()
   return (
     <div className="grid gap-6">
       <div>
         <CardsTitle title="Cartes possédées" view={view} onViewChange={setView} />
-        <p className="text-muted">
-          {owned.length === 0
-            ? 'Aucune carte pour le moment : ouvre une série et coche tes cartes.'
-            : plural(versions, 'version possédée', 'versions possédées') +
-              (copies > versions ? `, ${plural(copies, 'exemplaire')}` : '')}
+        <p className="text-muted tabular-nums">
+          {owned.length === 0 ? (
+            'Aucune carte pour le moment : ouvre une série et coche tes cartes.'
+          ) : (
+            <>
+              <VersionCount cards={started} />
+              {copies > versions && `, ${plural(copies, 'exemplaire')}`}
+            </>
+          )}
         </p>
       </div>
       {unknown > 0 && (
@@ -56,8 +65,8 @@ export function WantedScreen() {
         <CardsTitle title="Cartes recherchées" view={view} onViewChange={setView} />
         <p className="text-muted">
           {followed.length === 0
-            ? 'Aucune série recherchée : ouvre une série et choisis « Rechercher cette série ».'
-            : `${plural(versions, 'version manquante', 'versions manquantes')} dans ${plural(followed.length, 'série recherchée', 'séries recherchées')}. Case vide : à trouver.`}
+            ? 'Aucune série recherchée : ouvre une série et choisis « Ajouter cette série aux recherchées ».'
+            : `${plural(versions, 'version manquante', 'versions manquantes')} dans ${plural(followed.length, 'série recherchée', 'séries recherchées')}.`}
         </p>
       </div>
       <CardsBySet view={view} counted="missing" keeps={isWanted} />

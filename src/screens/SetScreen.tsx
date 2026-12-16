@@ -6,16 +6,10 @@ import { Checklist } from '@/components/Checklist'
 import { Choice } from '@/components/Choice'
 import { PrintButton } from '@/components/PrintButton'
 import { QuickEntryForm } from '@/components/QuickEntryForm'
+import { VersionCount } from '@/components/VersionCount'
 import { useCatalog, type Card } from '@/features/catalog'
-import {
-  countOwned,
-  countVersions,
-  followSet,
-  missingVariants,
-  useCollection,
-} from '@/features/collection'
+import { countOwned, followSet, missingVariants, useCollection } from '@/features/collection'
 import { PrintedChecklist } from '@/features/print/PrintedChecklist'
-import { plural } from '@/lib/text'
 import { href } from '@/lib/useHashPath'
 import { useView } from '@/lib/useView'
 import { paths } from '@/paths'
@@ -44,7 +38,6 @@ export function SetScreen({ setId }: { setId: string }) {
   }
 
   const followed = collection.sets[setId]?.followed ?? false
-  const { owned, total } = countVersions(cards, collection)
   const shown = cards.filter((card) => {
     const entry = collection.cards[card.id]
     if (filter === 'owned') return countOwned(entry) > 0
@@ -65,38 +58,25 @@ export function SetScreen({ setId }: { setId: string }) {
             <PrintButton />
           </CardsTitle>
           <p className="text-muted tabular-nums">
-            {owned} / {total} versions possédées, {plural(cards.length, 'carte')}
+            <VersionCount cards={cards} />
           </p>
         </div>
-        <div className="grid justify-items-start gap-2">
-          <Button
-            look={followed ? 'secondary' : 'primary'}
-            onClick={() => followSet(setId, !followed)}
-          >
-            {followed ? 'Ne plus rechercher cette série' : 'Rechercher cette série'}
-          </Button>
-          <p className="text-sm text-muted">
-            {followed
-              ? 'Série recherchée : tout ce qui manque ici est dans tes recherchées.'
-              : 'Série ignorée : ce qui manque ici ne va pas dans tes recherchées.'}
-          </p>
-        </div>
+        <Button
+          look={followed ? 'secondary' : 'primary'}
+          className="justify-self-start"
+          onClick={() => followSet(setId, !followed)}
+        >
+          {followed ? 'Ne plus rechercher cette série' : 'Ajouter cette série aux recherchées'}
+        </Button>
         <QuickEntryForm cards={cards} />
         <Choice label="Filtrer les cartes" options={FILTERS} value={filter} onChange={setFilter} />
-        <p className="text-sm text-muted">
-          {view === 'pictures' ? (
-            <>
-              <b className="text-rare">Normale</b> en rouge : carte rare.
-            </>
-          ) : (
-            <>
-              <b className="text-ink">N</b> : normale (<b className="text-rare">N</b> si la carte
-              est rare), <b className="text-owned">R</b> : reverse, <b className="text-holo">H</b> :
-              holo.
-            </>
-          )}{' '}
-          Case pleine : possédée. Case vide : manquante.
-        </p>
+        {view === 'checklist' && (
+          <p className="text-sm text-muted">
+            <b className="text-ink">N</b> : normale (<b className="text-rare">N</b> si la carte est
+            rare), <b className="text-owned">R</b> : reverse, <b className="text-holo">H</b> : holo.
+            Case pleine : possédée. Case vide : manquante.
+          </p>
+        )}
         {shown.length === 0 && <p className="text-muted">Aucune carte avec ce filtre.</p>}
         {view === 'pictures' ? <CardGrid cards={shown} dimMissing /> : <Checklist cards={shown} />}
       </div>

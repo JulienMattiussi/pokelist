@@ -86,6 +86,8 @@ The rest of the code imports a feature through its `index.ts` only.
   more recent file is never overwritten.
 - `localStorage`: one collection per account (`pokelist.collection.<id>`). The
   cards entered without an account go to the first one that signs in.
+- `confidentialite.html`: the privacy page given to Google, plain HTML. Keep it true
+  (and its date) when the data read, stored or sent changes.
 - Signing out does not revoke the token: it would sign out the other devices.
 - Imports in `api/` and `server/` end in `.js`: Node runs them unbundled on Vercel.
 - Settings, in `.env.local` and on Vercel: `GOOGLE_CLIENT_ID`,
