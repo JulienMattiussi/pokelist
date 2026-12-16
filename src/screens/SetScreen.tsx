@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Button } from '@/components/Button'
 import { CardGrid } from '@/components/CardGrid'
+import { CardsTitle } from '@/components/CardsTitle'
 import { Checklist } from '@/components/Checklist'
 import { Choice } from '@/components/Choice'
+import { PrintButton } from '@/components/PrintButton'
 import { QuickEntryForm } from '@/components/QuickEntryForm'
 import { useCatalog, type Card } from '@/features/catalog'
 import {
@@ -13,25 +15,19 @@ import {
   useCollection,
 } from '@/features/collection'
 import { PrintedChecklist } from '@/features/print/PrintedChecklist'
-import { readJson, writeJson } from '@/lib/storage'
 import { plural } from '@/lib/text'
 import { href } from '@/lib/useHashPath'
+import { useView } from '@/lib/useView'
 import { paths } from '@/paths'
 
-const VIEWS = { pictures: 'Images', checklist: 'Checklist' }
 const FILTERS = { all: 'Toutes', owned: 'Possédées', missing: 'Manquantes' }
-type View = keyof typeof VIEWS
 
-/** The last chosen view, for every set. */
-const VIEW_KEY = 'pokelist.view'
 const NO_CARDS: Card[] = []
 
 export function SetScreen({ setId }: { setId: string }) {
   const { setsById, cardsBySet } = useCatalog()
   const collection = useCollection()
-  const [view, setView] = useState<View>(() =>
-    readJson(VIEW_KEY) === 'checklist' ? 'checklist' : 'pictures',
-  )
+  const [view, setView] = useView()
   const [filter, setFilter] = useState<keyof typeof FILTERS>('all')
   const set = setsById.get(setId)
   const cards = cardsBySet.get(setId) ?? NO_CARDS
@@ -57,7 +53,7 @@ export function SetScreen({ setId }: { setId: string }) {
   return (
     <>
       <PrintedChecklist set={set} cards={cards} />
-      <div className="grid gap-5 print:hidden">
+      <div className="grid grid-cols-1 gap-5 print:hidden">
         <div>
           <a
             className="inline-grid min-h-11 items-center font-bold text-owned"
@@ -65,7 +61,9 @@ export function SetScreen({ setId }: { setId: string }) {
           >
             ← Séries
           </a>
-          <h1 className="text-3xl">{set.name}</h1>
+          <CardsTitle title={set.name} view={view} onViewChange={setView}>
+            <PrintButton />
+          </CardsTitle>
           <p className="text-muted tabular-nums">
             {owned} / {total} versions possédées, {plural(cards.length, 'carte')}
           </p>
@@ -84,29 +82,19 @@ export function SetScreen({ setId }: { setId: string }) {
           </p>
         </div>
         <QuickEntryForm cards={cards} />
-        <div className="flex flex-wrap justify-between gap-3">
-          <Choice
-            label="Affichage"
-            options={VIEWS}
-            value={view}
-            onChange={(next) => {
-              setView(next)
-              writeJson(VIEW_KEY, next)
-            }}
-          />
-          <Choice
-            label="Filtrer les cartes"
-            options={FILTERS}
-            value={filter}
-            onChange={setFilter}
-          />
-        </div>
-        <Button look="secondary" className="justify-self-start" onClick={() => window.print()}>
-          Imprimer la checklist
-        </Button>
+        <Choice label="Filtrer les cartes" options={FILTERS} value={filter} onChange={setFilter} />
         <p className="text-sm text-muted">
-          <b className="text-ink">N</b> : normale (<b className="text-rare">N</b> si la carte est
-          rare), <b className="text-owned">R</b> : reverse, <b className="text-holo">H</b> : holo.
+          {view === 'pictures' ? (
+            <>
+              <b className="text-rare">Normale</b> en rouge : carte rare.
+            </>
+          ) : (
+            <>
+              <b className="text-ink">N</b> : normale (<b className="text-rare">N</b> si la carte
+              est rare), <b className="text-owned">R</b> : reverse, <b className="text-holo">H</b> :
+              holo.
+            </>
+          )}{' '}
           Case pleine : possédée. Case vide : manquante.
         </p>
         {shown.length === 0 && <p className="text-muted">Aucune carte avec ce filtre.</p>}

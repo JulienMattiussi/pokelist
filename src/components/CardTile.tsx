@@ -29,8 +29,8 @@ export function CardTile({ card, setName, dimmed, onOpen }: Props) {
         </span>
       </p>
       {/* The boxes have a margin of their own, to be easy to touch. */}
-      <span className="-ml-1.5">
-        <VariantBoxes card={card} onOpen={onOpen} />
+      <span className="-ml-0.5">
+        <VariantBoxes card={card} onOpen={onOpen} named />
       </span>
     </li>
   )

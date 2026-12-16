@@ -90,6 +90,22 @@ it('finds both sets and cards from the first screen', async () => {
   expect(await screen.findByRole('link', { name: /Platine/ })).toBeVisible()
 })
 
+it('keeps the chosen view from one screen to the next', async () => {
+  const user = userEvent.setup()
+  open('/serie/sv03.5')
+  await user.click(await screen.findByRole('checkbox', { name: 'Pikachu 025, Normale' }))
+  navigate('/possedees')
+  await screen.findByRole('heading', { name: 'Cartes possédées' })
+  expect(screen.getByText('Pikachu')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Checklist' }))
+  expect(screen.queryByText('Pikachu')).toBeNull()
+  expect(box('Pikachu 025, Normale')).toBeChecked()
+
+  navigate('/serie/sv03.5')
+  await screen.findByRole('heading', { name: '151' })
+  expect(screen.getByRole('button', { name: 'Checklist' })).toHaveAttribute('aria-pressed', 'true')
+})
+
 it('filters the cards of a set', async () => {
   const user = userEvent.setup()
   open('/serie/sv03.5')

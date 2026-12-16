@@ -1,11 +1,15 @@
 import { CardGrid } from '@/components/CardGrid'
+import { CardsTitle } from '@/components/CardsTitle'
+import { Checklist } from '@/components/Checklist'
 import { useCatalog, type Card } from '@/features/catalog'
 import { countOwned, countVersions, missingVariants, useCollection } from '@/features/collection'
 import { plural } from '@/lib/text'
 import { href } from '@/lib/useHashPath'
+import { useView, type View } from '@/lib/useView'
 import { paths } from '@/paths'
 
 export function OwnedScreen() {
+  const [view, setView] = useView()
   const { cardsById } = useCatalog()
   const { cards: entries } = useCollection()
   const owned = Object.values(entries).filter((entry) => countOwned(entry) > 0)
@@ -17,7 +21,7 @@ export function OwnedScreen() {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-3xl">Cartes possédées</h1>
+        <CardsTitle title="Cartes possédées" view={view} onViewChange={setView} />
         <p className="text-muted">
           {owned.length === 0
             ? 'Aucune carte pour le moment : ouvre une série et coche tes cartes.'
@@ -31,12 +35,13 @@ export function OwnedScreen() {
           tes données, mais pas affichée ici.
         </p>
       )}
-      <CardsBySet counted="owned" keeps={({ id }) => countOwned(entries[id]) > 0} />
+      <CardsBySet view={view} counted="owned" keeps={({ id }) => countOwned(entries[id]) > 0} />
     </div>
   )
 }
 
 export function WantedScreen() {
+  const [view, setView] = useView()
   const { cardsBySet } = useCatalog()
   const { cards: entries, sets } = useCollection()
   const isWanted = (card: Card) =>
@@ -48,25 +53,26 @@ export function WantedScreen() {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="text-3xl">Cartes recherchées</h1>
+        <CardsTitle title="Cartes recherchées" view={view} onViewChange={setView} />
         <p className="text-muted">
           {followed.length === 0
             ? 'Aucune série recherchée : ouvre une série et choisis « Rechercher cette série ».'
             : `${plural(versions, 'version manquante', 'versions manquantes')} dans ${plural(followed.length, 'série recherchée', 'séries recherchées')}. Case vide : à trouver.`}
         </p>
       </div>
-      <CardsBySet counted="missing" keeps={isWanted} />
+      <CardsBySet view={view} counted="missing" keeps={isWanted} />
     </div>
   )
 }
 
 interface CardsBySetProps {
+  view: View
   keeps: (card: Card) => boolean
   /** In versions, out of all those of the set: owned and missing add up to it. */
   counted: 'owned' | 'missing'
 }
 
-function CardsBySet({ keeps, counted }: CardsBySetProps) {
+function CardsBySet({ view, keeps, counted }: CardsBySetProps) {
   const { series, cardsBySet } = useCatalog()
   const collection = useCollection()
   const countOf = (setId: string) => {
@@ -91,7 +97,7 @@ function CardsBySet({ keeps, counted }: CardsBySetProps) {
             ({countOf(set.id)})
           </span>
         </h2>
-        <CardGrid cards={cards} />
+        {view === 'pictures' ? <CardGrid cards={cards} /> : <Checklist cards={cards} />}
       </section>
     ))
 }
