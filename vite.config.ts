@@ -1,0 +1,24 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { resolve } from 'path'
+
+export default defineConfig({
+  // Relative base and hash navigation: the same build runs from any web host
+  // and, later, from a Capacitor WebView.
+  base: './',
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '@': resolve(import.meta.dirname, 'src'),
+    },
+  },
+  server: {
+    port: 2525,
+    strictPort: true,
+  },
+  preview: {
+    port: 2525,
+    strictPort: true,
+  },
+})

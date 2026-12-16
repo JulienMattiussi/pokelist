@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import '@fontsource/lilita-one';
+@import '@fontsource-variable/nunito';
+
+/* A pocket encyclopedia: a red case around a screen, where it is day or night. */
+@theme {
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-display: 'Lilita One', 'Nunito Variable', system-ui, sans-serif;
+
+  --color-page: light-dark(#d6efff, #101a3d);
+  --color-surface: light-dark(#ffffff, #1b2858);
+  --color-line: light-dark(#a9cfe8, #3a4c8f);
+  --color-ink: light-dark(#1b2350, #f1f4ff);
+  --color-muted: light-dark(#4c5a86, #aebbe8);
+  --color-owned: light-dark(#2456c9, #8fb4ff);
+  --color-rare: light-dark(#c4161c, #ff9a94);
+  --color-holo: light-dark(#8f5f00, #ffcb2e);
+  --color-danger: light-dark(#b3131a, #ffa39d);
+
+  /* The case and its buttons: the same by day and by night. */
+  --color-case: #cf1f28;
+  --color-case-dark: #8e1018;
+  --color-sun: #ffcb2e;
+  --color-sun-dark: #c98a00;
+  --color-on-sun: #1b2350;
+
+  --animate-tick: tick 260ms cubic-bezier(0.3, 1.6, 0.6, 1);
+
+  @keyframes tick {
+    from {
+      transform: scale(0.6) rotate(-12deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  html {
+    @apply bg-page text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Light dots: far clouds by day, stars by night. */
+  body {
+    --dot: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.16));
+    min-height: 100dvh;
+    background-image: radial-gradient(circle, var(--dot) 2px, transparent 2.5px);
+    background-size: 72px 72px;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-normal tracking-wide;
+  }
+
+  /* Tailwind v4 no longer sets cursor:pointer on buttons. */
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-owned);
+    outline-offset: 2px;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+/* Always the light colours, on bare paper. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: none;
+  }
+}

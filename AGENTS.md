@@ -1,0 +1,96 @@
+# Pokelist - Agent File
+
+Web app to keep track of one's Pokémon cards (paper ones), owned and wanted,
+set by set, on a phone and on a computer. Interface in French.
+
+## Roadmap
+
+1. Local app: French catalogue, owned versions, followed sets, checklist, quick
+   entry by number, search, export and import (done).
+2. Google sign-in, each user's cards synced in their own Drive (`drive.file`),
+   through a few stateless Vercel functions: the long-lived Google token is
+   kept encrypted in a cookie, no database. mlogistic has a browser-only
+   sign-in and Drive storage to start from.
+3. Photo of a handwritten list, read by Gemini behind a Vercel function, always
+   corrected by the user before it is imported. The lists are blank checklists
+   ticked by hand, one per set: black or red box for the normal version, blue
+   for the reverse. They may miss cards: the catalogue is the reference, the
+   sheet only brings the ticked numbers. A tick means one copy, and adds none
+   to a version already owned.
+4. Photo of a real card. Then an APK (Capacitor), if the web app falls short.
+
+Nothing of steps 2 to 4 exists yet: no account, no server, no camera.
+
+## Stack
+
+React 19 + strict TypeScript, Vite (port 2525, `base: './'`), Tailwind v4 (no JS
+config), Vitest + Testing Library, Playwright, Prettier / ESLint / Knip. Node:
+the version in `.nvmrc` (the Makefile refuses another one). Playwright is held
+at mlogistic's minor version, to share its installed browser.
+
+## Structure
+
+```
+src/
+├── App.tsx, paths.ts   # Hash navigation (lib/useHashPath.ts), the screen of each path
+├── screens/            # Sets (and the search), one set, owned / wanted, data
+├── components/         # Card grid, checklist, version boxes, card sheet, quick entry form, case
+├── features/
+│   ├── catalog/        # TCGdex: download, cache, index, search
+│   ├── print/          # The A4 checklist of a set, laid out to fit on one page
+│   └── collection/     # The user's cards: rules, store, quick entry parser, file format
+└── lib/                # localStorage, IndexedDB, text, typos
+tests/                  # unit, component, e2e ; support/catalog.ts: fake TCGdex answers
+```
+
+The rest of the code imports a feature through its `index.ts` only.
+
+## Catalogue
+
+- [TCGdex](https://tcgdex.dev) (free, no key): series, then every card in one
+  list, about 2 MB per language, and lighter lists filtered by version and by
+  rarity (the plain list gives neither; their GraphQL API fails on all cards). Kept in IndexedDB, served from there at once
+  and renewed after a week.
+- Change `CACHE_KEY` (`CatalogProvider.tsx`) with the shape of `CatalogData`.
+- Oddities handled in `tcgdex.ts`: the series `tcgp` is the mobile game, left
+  out; a set can be missing from its series (pl4, Arceus) and even from the
+  French sets; a card without a French picture takes the English one.
+- TCGdex has a single picture per card, whatever the version.
+- Pictures are loaded from TCGdex when shown, not stored.
+
+## Collection
+
+- `localStorage`, key `pokelist.collection`, same format as the exported file.
+- `cards`: copies of each version, per card. `sets`: followed or not.
+- Nothing is marked as wanted card by card: every missing version of a followed
+  set is wanted. A set is ignored until it is followed.
+- Every entry has an `updatedAt` and is merged on its own, latest change wins
+  (import, other tabs, and Drive later). An emptied entry is therefore kept:
+  removing it would bring the card back from an older copy.
+- Versions (`VARIANTS`): `standard` is the card as it usually comes, holographic
+  or not; `reverse`; `holo` only when there is a plain one too. Progress is
+  counted in versions, as the boxes of a checklist.
+- A tap on a box ticks it or not; with several copies it opens the card instead,
+  so as not to lose the count.
+
+## Look
+
+A pocket encyclopedia: red case, yellow keys, day sky (light theme) or starry
+night (dark). Colours and fonts are tokens in `index.css`; titles in Lilita One,
+text in Nunito, both bundled. No official logo nor drawing in the interface.
+
+## Rules
+
+- One component per file, files under about 300 lines, no dead code (`make knip`).
+- Shared at the second copy. Comments: only the why.
+- Code, comments and docs in English, displayed texts in French.
+- Business rules are pure functions, unit tested; e2e only when the interface
+  changes. No real network in tests.
+- No `Co-Authored-By` trailer in commits. No em-dash nor en-dash anywhere.
+- Spare the machine: targeted tests while iterating, `make check` once at the
+  end, one heavy check at a time.
+
+## Commands
+
+`make help` lists them. `make start`, `make start-lan` (from a phone on the same
+network), `make test`, `make test-e2e`, `make check`.
