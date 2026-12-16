@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { AccountSection } from '@/components/AccountSection'
 import { Button } from '@/components/Button'
+import { PrivacyLink } from '@/components/PrivacyLink'
 import { useCatalogState } from '@/features/catalog'
 import { importCollection, toFile, useCollection } from '@/features/collection'
 
@@ -92,9 +93,9 @@ export function DataScreen() {
           </a>
           . Pokelist n'est pas affilié à Nintendo, Creatures, GAME FREAK ou The Pokémon Company.
         </p>
-        <a className="text-sm text-muted underline" href="./confidentialite.html">
-          Confidentialité
-        </a>
+        <div className="text-sm text-muted">
+          <PrivacyLink />
+        </div>
       </section>
     </div>
   )

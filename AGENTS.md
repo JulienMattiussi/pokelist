@@ -88,6 +88,10 @@ The rest of the code imports a feature through its `index.ts` only.
   cards entered without an account go to the first one that signs in.
 - `confidentialite.html`: the privacy page given to Google, plain HTML. Keep it true
   (and its date) when the data read, stored or sent changes.
+- `Footer.tsx`, on the home page: what the app does and the link to the privacy page,
+  both required by Google.
+- `docs/google-logo.png`: the logo given to Google (120 px, no SVG accepted), drawn
+  from `public/favicon.svg`. To be made again if the icon changes.
 - Signing out does not revoke the token: it would sign out the other devices.
 - Imports in `api/` and `server/` end in `.js`: Node runs them unbundled on Vercel.
 - Settings, in `.env.local` and on Vercel: `GOOGLE_CLIENT_ID`,

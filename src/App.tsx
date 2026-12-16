@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Button } from '@/components/Button'
+import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { useCatalogState } from '@/features/catalog'
 import { useCollection } from '@/features/collection'
@@ -44,6 +45,7 @@ export function App({ notice }: Props) {
       <main className="mx-auto max-w-6xl p-4 sm:pt-6 print:max-w-none print:p-0">
         <Screen path={path} />
       </main>
+      {path === paths.sets && <Footer />}
     </div>
   )
 }
