@@ -17,3 +17,11 @@ export function writeJson(key: string, value: unknown): boolean {
     return false
   }
 }
+
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key)
+  } catch {
+    // Nothing to clean up then.
+  }
+}

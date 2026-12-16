@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { Variant } from '@/features/catalog'
-import { readJson, writeJson } from '@/lib/storage'
+import { readJson, removeKey, writeJson } from '@/lib/storage'
 import {
   addCopies,
   fromFile,
@@ -11,14 +11,23 @@ import {
 } from './collection'
 import type { QuickEntry } from './quickEntry'
 
-const KEY = 'pokelist.collection'
+/** The cards entered without an account; each account has its own ones beside. */
+const ANONYMOUS_KEY = 'pokelist.collection'
+/** The account in use, to find its cards again before any network. */
+const ACCOUNT_KEY = 'pokelist.account'
+
+const keyOf = (accountId: string | null) =>
+  accountId === null ? ANONYMOUS_KEY : `${ANONYMOUS_KEY}.${accountId}`
+
+const storedAccount = readJson(ACCOUNT_KEY)
+let accountId = typeof storedAccount === 'string' ? storedAccount : null
 
 interface State extends Collection {
   /** The last change only lives in this tab: storage full or blocked. */
   unsaved: boolean
 }
 
-const readStored = (): Collection => fromFile(readJson(KEY)) ?? { cards: {}, sets: {} }
+const readStored = (): Collection => fromFile(readJson(keyOf(accountId))) ?? { cards: {}, sets: {} }
 
 let state: State = { ...readStored(), unsaved: false }
 const listeners = new Set<() => void>()
@@ -30,18 +39,43 @@ function publish(next: State): void {
 
 // Another tab changed the collection; a null key: everything was cleared.
 window.addEventListener('storage', ({ key }) => {
-  if (key === KEY || key === null) publish({ ...state, ...readStored() })
+  if (key === keyOf(accountId) || key === null) publish({ ...state, ...readStored() })
+  // It signed in or out: everything here is about someone else.
+  if (key === ACCOUNT_KEY) window.location.reload()
 })
 
-function subscribe(listener: () => void): () => void {
+export function subscribeToCollection(listener: () => void): () => void {
   listeners.add(listener)
   return () => listeners.delete(listener)
+}
+
+export const currentCollection = (): Collection => state
+
+export const currentAccountId = () => accountId
+
+/** Shows the cards of an account, to which those entered without any are added. */
+export function openAccount(id: string): void {
+  if (id === accountId) return
+  const anonymous = fromFile(readJson(ANONYMOUS_KEY))
+  accountId = id
+  const collection = anonymous ? mergeCollections(readStored(), anonymous) : readStored()
+  const saved = writeJson(keyOf(id), toFile(collection)) && writeJson(ACCOUNT_KEY, id)
+  // Never removed before they are safe elsewhere.
+  if (saved && anonymous) removeKey(ANONYMOUS_KEY)
+  publish({ ...collection, unsaved: !saved })
+}
+
+/** The cards of the account stay on the device, out of sight until it comes back. */
+export function closeAccount(): void {
+  accountId = null
+  removeKey(ACCOUNT_KEY)
+  publish({ ...readStored(), unsaved: false })
 }
 
 function change(update: (collection: Collection) => Collection): void {
   // Another tab may have written since: never overwrite what it saved.
   const next = update(mergeCollections(state, readStored()))
-  publish({ ...next, unsaved: !writeJson(KEY, toFile(next)) })
+  publish({ ...next, unsaved: !writeJson(keyOf(accountId), toFile(next)) })
 }
 
 const changeCards = (update: (cards: Collection['cards']) => Collection['cards']) =>
@@ -79,14 +113,17 @@ export function applyQuickEntry({ lines }: QuickEntry): () => void {
     })
 }
 
+export function mergeIn(other: Collection): void {
+  change((collection) => mergeCollections(collection, other))
+}
+
 /** Merges a saved file in; false when it is not one of ours. */
 export function importCollection(file: unknown): boolean {
   const imported = fromFile(file)
-  if (!imported) return false
-  change((collection) => mergeCollections(collection, imported))
-  return true
+  if (imported) mergeIn(imported)
+  return imported !== null
 }
 
 export function useCollection(): State {
-  return useSyncExternalStore(subscribe, () => state)
+  return useSyncExternalStore(subscribeToCollection, () => state)
 }

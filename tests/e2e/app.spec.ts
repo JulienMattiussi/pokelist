@@ -1,12 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { answerTcgdex } from '../support/catalog'
+import { fakeCatalog } from './fakeCatalog'
 
 test('owns a card, keeps it and the catalogue after a reload without network', async ({ page }) => {
-  await page.route('https://api.tcgdex.net/**', (route) => {
-    const json = answerTcgdex(route.request().url())
-    return json === undefined ? route.fulfill({ status: 404 }) : route.fulfill({ json })
-  })
-  await page.route('https://assets.tcgdex.net/**', (route) => route.abort())
+  await fakeCatalog(page)
 
   await page.goto('/')
   await page.getByRole('link', { name: /^151/ }).click()

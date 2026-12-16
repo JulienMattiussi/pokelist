@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { AccountSection } from '@/components/AccountSection'
 import { Button } from '@/components/Button'
 import { useCatalogState } from '@/features/catalog'
 import { importCollection, toFile, useCollection } from '@/features/collection'
@@ -35,12 +36,12 @@ export function DataScreen() {
   return (
     <div className="grid max-w-prose gap-8">
       <h1 className="text-3xl">Données</h1>
+      <AccountSection />
       <section className="grid gap-3">
-        <h2 className="text-xl">Mes cartes</h2>
+        <h2 className="text-xl">Export et import</h2>
         <p>
-          Elles sont enregistrées dans ce navigateur uniquement. Exporte-les pour les sauvegarder ou
-          les reprendre sur un autre appareil. À l'import, la modification la plus récente de chaque
-          carte est gardée.
+          Pour garder une copie de tes cartes dans un fichier, ou les reprendre ailleurs sans
+          compte. À l'import, la modification la plus récente de chaque carte est gardée.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button

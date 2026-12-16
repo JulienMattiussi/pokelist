@@ -20,7 +20,9 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-// Not implemented by jsdom.
-HTMLDialogElement.prototype.showModal = function () {
-  this.open = true
+// Not implemented by jsdom (absent in the tests of the server).
+if (typeof HTMLDialogElement !== 'undefined') {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
 }

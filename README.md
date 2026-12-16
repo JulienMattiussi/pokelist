@@ -7,7 +7,8 @@ Garder la liste de ses cartes Pokémon, possédées et recherchées, série par 
 - Les séries françaises et leurs vrais visuels, fournis par [TCGdex](https://tcgdex.dev).
 - Saisie rapide par numéro : `25 26r 31x2 40-45`.
 - Une seule recherche pour les séries et les cartes, par nom ou numéro, fautes de frappe comprises.
-- Export et import des cartes, enregistrées dans le navigateur.
+- Connexion Google facultative : les cartes sont synchronisées dans le Drive de chacun.
+- Sans compte, elles restent dans le navigateur. Export et import dans un fichier.
 
 ## Démarrer
 
@@ -17,6 +18,9 @@ Node 26 (`nvm use`), puis :
 make install
 make start   # http://localhost:2525
 ```
+
+La connexion Google demande un fichier `.env.local` avec `GOOGLE_CLIENT_ID`,
+`GOOGLE_CLIENT_SECRET` et `SESSION_SECRET` (`openssl rand -base64 32`). Le reste marche sans.
 
 `make help` liste les autres commandes. Documentation du projet : [AGENTS.md](./AGENTS.md).
 

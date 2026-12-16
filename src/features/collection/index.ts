@@ -1,3 +1,24 @@
-export { countOwned, countVersions, missingVariants, toFile } from './collection'
+export {
+  countOwned,
+  countVersions,
+  fromFile,
+  isSameCollection,
+  mergeCollections,
+  missingVariants,
+  toFile,
+  type Collection,
+} from './collection'
 export { parseQuickEntry } from './quickEntry'
-export { applyQuickEntry, changeCopies, followSet, importCollection, useCollection } from './store'
+export {
+  applyQuickEntry,
+  changeCopies,
+  closeAccount,
+  currentAccountId,
+  currentCollection,
+  followSet,
+  importCollection,
+  mergeIn,
+  openAccount,
+  subscribeToCollection,
+  useCollection,
+} from './store'

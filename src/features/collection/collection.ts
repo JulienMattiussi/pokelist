@@ -73,6 +73,18 @@ export function mergeCollections(a: Collection, b: Collection): Collection {
   return { cards: mergeLatest(a.cards, b.cards), sets: mergeLatest(a.sets, b.sets) }
 }
 
+function isSame<T extends Dated>(a: Record<string, T>, b: Record<string, T>): boolean {
+  const ids = Object.keys(a)
+  return (
+    ids.length === Object.keys(b).length && ids.every((id) => a[id]!.updatedAt === b[id]?.updatedAt)
+  )
+}
+
+/** By their dates: nothing changes without a new one. */
+export function isSameCollection(a: Collection, b: Collection): boolean {
+  return isSame(a.cards, b.cards) && isSame(a.sets, b.sets)
+}
+
 interface CollectionFile extends Collection {
   app: 'pokelist'
   version: 2

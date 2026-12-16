@@ -7,10 +7,8 @@ set by set, on a phone and on a computer. Interface in French.
 
 1. Local app: French catalogue, owned versions, followed sets, checklist, quick
    entry by number, search, export and import (done).
-2. Google sign-in, each user's cards synced in their own Drive (`drive.file`),
-   through a few stateless Vercel functions: the long-lived Google token is
-   kept encrypted in a cookie, no database. mlogistic has a browser-only
-   sign-in and Drive storage to start from.
+2. Google sign-in, each user's cards synced in their own Drive (done; deployed
+   on Vercel at pokelist.yavadeus.dev; Google app still in testing mode).
 3. Photo of a handwritten list, read by Gemini behind a Vercel function, always
    corrected by the user before it is imported. The lists are blank checklists
    ticked by hand, one per set: black or red box for the normal version, blue
@@ -19,7 +17,7 @@ set by set, on a phone and on a computer. Interface in French.
    to a version already owned.
 4. Photo of a real card. Then an APK (Capacitor), if the web app falls short.
 
-Nothing of steps 2 to 4 exists yet: no account, no server, no camera.
+Nothing of steps 3 and 4 exists yet.
 
 ## Stack
 
@@ -31,12 +29,15 @@ at mlogistic's minor version, to share its installed browser.
 ## Structure
 
 ```
+api/                    # Vercel functions: one line each, the code is in server/
+server/                 # Sign-in (auth.ts), encrypted cookies, api/ served in development
 src/
 ├── App.tsx, paths.ts   # Hash navigation (lib/useHashPath.ts), the screen of each path
 ├── screens/            # Sets (and the search), one set, owned / wanted, data
 ├── components/         # Card grid, checklist, version boxes, card sheet, quick entry form, case
 ├── features/
 │   ├── catalog/        # TCGdex: download, cache, index, search
+│   ├── account/        # Session, Drive file, sync engine
 │   ├── print/          # The A4 checklist of a set, laid out to fit on one page
 │   └── collection/     # The user's cards: rules, store, quick entry parser, file format
 └── lib/                # localStorage, IndexedDB, text, typos
@@ -72,6 +73,25 @@ The rest of the code imports a feature through its `index.ts` only.
   counted in versions, as the boxes of a checklist.
 - A tap on a box ticks it or not; with several copies it opens the card instead,
   so as not to lose the count.
+
+## Account and sync
+
+- No database. `/api/auth/login` and `callback` run Google's code flow (PKCE);
+  the long-lived token stays in an encrypted HttpOnly cookie; `POST token`
+  exchanges it for a one-hour token, with which the browser talks to Drive.
+- Only scope on Drive: `drive.file` (non-sensitive). File: `pokelist.json`, same
+  format as the export. Asking for more would need a review by Google.
+- `sync.ts`: read, merge, write back if different. When the page opens or comes
+  back, two seconds after a change, when the network returns. An unreadable or
+  more recent file is never overwritten.
+- `localStorage`: one collection per account (`pokelist.collection.<id>`). The
+  cards entered without an account go to the first one that signs in.
+- Signing out does not revoke the token: it would sign out the other devices.
+- Imports in `api/` and `server/` end in `.js`: Node runs them unbundled on Vercel.
+- Settings, in `.env.local` and on Vercel: `GOOGLE_CLIENT_ID`,
+  `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET` (changing it signs everyone out).
+- `make preview` has no API: use `make start`. Google refuses plain HTTP outside
+  localhost: no sign-in with `make start-lan`.
 
 ## Look
 

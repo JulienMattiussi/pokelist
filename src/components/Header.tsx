@@ -1,3 +1,4 @@
+import { AccountBadge } from './AccountBadge'
 import { NavBar } from './NavBar'
 
 const LIGHTS = ['bg-[#ff7a70]', 'bg-sun', 'bg-[#5fd38a]']
@@ -22,8 +23,9 @@ export function Header({ path }: { path: string }) {
             />
           ))}
         </span>
-        <div className="sm:ml-auto">
+        <div className="ml-auto flex items-center gap-2">
           <NavBar path={path} />
+          <AccountBadge />
         </div>
       </div>
     </header>

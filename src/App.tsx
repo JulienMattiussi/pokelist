@@ -10,7 +10,12 @@ import { DataScreen } from '@/screens/DataScreen'
 import { SetScreen } from '@/screens/SetScreen'
 import { SetsScreen } from '@/screens/SetsScreen'
 
-export function App() {
+interface Props {
+  /** Why the sign-in failed, if it just did. */
+  notice?: string | null
+}
+
+export function App({ notice }: Props) {
   const path = useHashPath()
   const { unsaved } = useCollection()
 
@@ -22,6 +27,11 @@ export function App() {
   return (
     <div className="pb-24 sm:pb-8 print:p-0">
       <Header path={path} />
+      {notice && (
+        <p role="alert" className="m-4 rounded-lg border border-line bg-surface p-3 print:hidden">
+          {notice}
+        </p>
+      )}
       {unsaved && (
         <p
           role="alert"
