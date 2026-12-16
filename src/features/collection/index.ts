@@ -10,7 +10,7 @@ export {
 } from './collection'
 export { parseQuickEntry } from './quickEntry'
 export {
-  applyQuickEntry,
+  addToOwned,
   changeCopies,
   closeAccount,
   currentAccountId,

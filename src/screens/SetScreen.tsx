@@ -4,8 +4,10 @@ import { CardGrid } from '@/components/CardGrid'
 import { CardsTitle } from '@/components/CardsTitle'
 import { Checklist } from '@/components/Checklist'
 import { Choice } from '@/components/Choice'
-import { PrintButton } from '@/components/PrintButton'
+import { CAMERA, PRINTER } from '@/components/drawings'
+import { Menu } from '@/components/Menu'
 import { QuickEntryForm } from '@/components/QuickEntryForm'
+import { SheetReader } from '@/components/SheetReader'
 import { VersionCount } from '@/components/VersionCount'
 import { useCatalog, type Card } from '@/features/catalog'
 import { countOwned, followSet, missingVariants, useCollection } from '@/features/collection'
@@ -22,6 +24,7 @@ export function SetScreen({ setId }: { setId: string }) {
   const { setsById, cardsBySet } = useCatalog()
   const collection = useCollection()
   const [view, setView] = useView()
+  const [reading, setReading] = useState(false)
   const [filter, setFilter] = useState<keyof typeof FILTERS>('all')
   const set = setsById.get(setId)
   const cards = cardsBySet.get(setId) ?? NO_CARDS
@@ -55,7 +58,21 @@ export function SetScreen({ setId }: { setId: string }) {
             ← Séries
           </a>
           <CardsTitle title={set.name} view={view} onViewChange={setView}>
-            <PrintButton />
+            <Menu
+              label="Autres actions"
+              items={[
+                {
+                  label: 'Lire une feuille cochée',
+                  drawing: CAMERA,
+                  onClick: () => setReading(true),
+                },
+                {
+                  label: 'Imprimer la checklist',
+                  drawing: PRINTER,
+                  onClick: () => window.print(),
+                },
+              ]}
+            />
           </CardsTitle>
           <p className="text-muted tabular-nums">
             <VersionCount cards={cards} />
@@ -69,6 +86,7 @@ export function SetScreen({ setId }: { setId: string }) {
           {followed ? 'Ne plus rechercher cette série' : 'Ajouter cette série aux recherchées'}
         </Button>
         <QuickEntryForm cards={cards} />
+        {reading && <SheetReader set={set} cards={cards} onClose={() => setReading(false)} />}
         <Choice label="Filtrer les cartes" options={FILTERS} value={filter} onChange={setFilter} />
         {view === 'checklist' && (
           <p className="text-sm text-muted">

@@ -92,8 +92,8 @@ export function followSet(id: string, followed: boolean): void {
   }))
 }
 
-/** Adds the typed cards; returns how to undo it. */
-export function applyQuickEntry({ lines }: QuickEntry): () => void {
+/** Adds copies of several cards at once; returns how to undo it. */
+export function addToOwned(lines: QuickEntry['lines']): () => void {
   const before = new Map<string, Entry | undefined>()
   changeCards((cards) => {
     const next = { ...cards }

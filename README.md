@@ -48,6 +48,7 @@ choisis les séries que tu veux finir, et tout ce qui y manque devient ta liste 
 | 🎯 **Liste de recherche automatique** | Ajoute une série aux recherchées : ce qui y manque est listé tout seul. |
 | 🖼️ **Images ou checklist** | Le classeur ou la feuille à cocher : une bascule, sur tous les écrans. |
 | ⚡ **Saisie rapide** | Une série entière en une ligne de numéros. |
+| 📷 **Lecture d'une feuille** | Prends en photo ta liste cochée à la main : les cases sont lues sur ton appareil, tu vérifies, c'est ajouté. |
 | 🔎 **Recherche tolérante** | Séries et cartes, par nom ou par numéro, fautes de frappe comprises. |
 | 🖨️ **Impression** | La checklist d'une série, déjà cochée, prête à emporter. |
 | ☁️ **Synchronisation** | Tes cartes sur tous tes appareils, dans ton propre Google Drive. |
@@ -99,7 +100,7 @@ Tu peux aussi exporter et importer tes cartes dans un fichier, à tout moment. L
 - [x] Collection, recherche, checklist et impression
 - [x] Connexion Google et synchronisation
 - [x] Application installable, utilisable hors connexion
-- [ ] Lire une feuille cochée à partir d'une photo
+- [x] Lire une feuille cochée à partir d'une photo
 - [ ] Reconnaître une vraie carte à partir d'une photo
 
 ## Pour les développeurs

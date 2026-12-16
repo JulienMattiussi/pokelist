@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Card } from '@/features/catalog'
-import { applyQuickEntry, parseQuickEntry } from '@/features/collection'
+import { addToOwned, parseQuickEntry } from '@/features/collection'
 import { plural } from '@/lib/text'
 import { Button } from './Button'
 import { TextField } from './TextField'
@@ -13,7 +13,7 @@ export function QuickEntryForm({ cards }: { cards: Card[] }) {
   const copies = entry.lines.reduce((sum, line) => sum + line.copies, 0)
 
   const apply = () => {
-    const undo = applyQuickEntry(entry)
+    const undo = addToOwned(entry.lines)
     setDone({ message: plural(copies, 'exemplaire ajouté', 'exemplaires ajoutés'), undo })
     // What was not understood stays, to be corrected.
     setText(entry.unknown.join(' '))

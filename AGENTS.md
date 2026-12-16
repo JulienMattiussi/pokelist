@@ -10,15 +10,11 @@ set by set, on a phone and on a computer. Interface in French.
 2. Google sign-in, each user's cards synced in their own Drive (done; deployed
    on Vercel at pokelist.yavadeus.dev; Google app in production, branding
    validated).
-3. Photo of a handwritten list, read by Gemini behind a Vercel function, always
-   corrected by the user before it is imported. The lists are blank checklists
-   ticked by hand, one per set: black or red box for the normal version, blue
-   for the reverse. They may miss cards: the catalogue is the reference, the
-   sheet only brings the ticked numbers. A tick means one copy, and adds none
-   to a version already owned.
+3. Photo of a ticked list, read in the browser, corrected by the user, then added
+   (done; see Sheet reading).
 4. Photo of a real card. Then an APK (Capacitor), if the web app falls short.
 
-Nothing of steps 3 and 4 exists yet.
+Nothing of step 4 exists yet.
 
 ## Stack
 
@@ -42,6 +38,7 @@ src/
 │   ├── catalog/        # TCGdex: download, cache, index, search
 │   ├── account/        # Session, Drive file, sync engine
 │   ├── print/          # The A4 checklist of a set, laid out to fit on one page
+│   ├── sheet/          # Reading the photo of a ticked checklist
 │   └── collection/     # The user's cards: rules, store, quick entry parser, file format
 └── lib/                # localStorage, IndexedDB, text, typos
 tests/                  # unit, component, e2e ; support/catalog.ts: fake TCGdex answers
@@ -77,6 +74,23 @@ The rest of the code imports a feature through its `index.ts` only.
   counted in versions, as the boxes of a checklist.
 - A tap on a box ticks it or not; with several copies it opens the card instead,
   so as not to lose the count.
+
+## Sheet reading
+
+- No AI and no server (the user wants no Gemini): the photo never leaves the device.
+- The lists are checklists of one set, drawn by hand or printed by the app: black or
+  red box for the normal version, blue for the reverse. Digits are not read: the
+  catalogue gives the cards, in the order of the rows.
+- `boxes.ts`: finds the outlines, then the ink inside. `rows.ts`: columns, blocks,
+  second boxes. `match.ts`: cards, and the user's corrections. All pure; run in
+  `worker.ts`. `photo.ts` brings every photo to 2048 px: the sizes in `boxes.ts` are
+  in those pixels.
+- Tuned on seven real sheets of the user, not in the repository (it is public). On
+  them every row was found, and every wrong tick was marked as doubtful: keep it so,
+  a doubt costs a glance, a silent mistake a wrong collection.
+- A row count other than the number of cards is told to the user: a card is missing
+  on the sheet, and everything after it is off by one.
+- A tick means one copy, and adds none to a version already owned.
 
 ## Account and sync
 
