@@ -1,10 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "project": [
-    "{src,server,api}/**/*.{ts,tsx,css}",
+    "{src,server,api,pwa}/**/*.{ts,tsx,css}",
     "tests/**/*.{ts,tsx}"
   ],
   "entry": [
-    "api/**/*.ts"
+    "api/**/*.ts",
+    "scripts/*.js"
   ]
 }

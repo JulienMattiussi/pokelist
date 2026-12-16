@@ -8,7 +8,8 @@ set by set, on a phone and on a computer. Interface in French.
 1. Local app: French catalogue, owned versions, followed sets, checklist, quick
    entry by number, search, export and import (done).
 2. Google sign-in, each user's cards synced in their own Drive (done; deployed
-   on Vercel at pokelist.yavadeus.dev; Google app still in testing mode).
+   on Vercel at pokelist.yavadeus.dev; Google app in production, branding
+   validated).
 3. Photo of a handwritten list, read by Gemini behind a Vercel function, always
    corrected by the user before it is imported. The lists are blank checklists
    ticked by hand, one per set: black or red box for the normal version, blue
@@ -30,6 +31,8 @@ at mlogistic's minor version, to share its installed browser.
 
 ```
 api/                    # Vercel functions: one line each, the code is in server/
+pwa/                    # Service worker, and the Vite plugin that lists its files
+scripts/icons.js        # Draws the PNG icons (make icons)
 server/                 # Sign-in (auth.ts), encrypted cookies, api/ served in development
 src/
 ├── App.tsx, paths.ts   # Hash navigation (lib/useHashPath.ts), the screen of each path
@@ -57,7 +60,8 @@ The rest of the code imports a feature through its `index.ts` only.
   out; a set can be missing from its series (pl4, Arceus) and even from the
   French sets; a card without a French picture takes the English one.
 - TCGdex has a single picture per card, whatever the version.
-- Pictures are loaded from TCGdex when shown, not stored.
+- Pictures are loaded from TCGdex when shown; the installed app keeps the last
+  1500 seen.
 
 ## Collection
 
@@ -90,14 +94,23 @@ The rest of the code imports a feature through its `index.ts` only.
   (and its date) when the data read, stored or sent changes.
 - `Footer.tsx`, on the home page: what the app does and the link to the privacy page,
   both required by Google.
-- `docs/google-logo.png`: the logo given to Google (120 px, no SVG accepted), drawn
-  from `public/favicon.svg`. To be made again if the icon changes.
+- `docs/google-logo.png`: the logo given to Google (120 px, no SVG accepted),
+  drawn by `make icons`.
 - Signing out does not revoke the token: it would sign out the other devices.
 - Imports in `api/` and `server/` end in `.js`: Node runs them unbundled on Vercel.
 - Settings, in `.env.local` and on Vercel: `GOOGLE_CLIENT_ID`,
   `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET` (changing it signs everyone out).
 - `make preview` has no API: use `make start`. Google refuses plain HTTP outside
   localhost: no sign-in with `make start-lan`.
+
+## Installed app
+
+- `public/manifest.webmanifest` and `pwa/sw.js`: installable, opens without network.
+- The page is asked from the network first, three seconds at most: reopening the app
+  gives the latest version. Files in `assets/` are served from the copy.
+- `/api/` never goes through the copy. No service worker in development, and it is
+  blocked in e2e, where it would fetch past the fake answers (but `offline.spec.ts`).
+- Icons are drawn from `public/favicon.svg`: `make icons` when it changes.
 
 ## Look
 

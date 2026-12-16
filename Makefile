@@ -54,6 +54,9 @@ test-e2e: ## Run e2e tests (Playwright, phone and desktop, one worker)
 	npx playwright install chromium
 	npm run test:e2e
 
+icons: ## Draw the PNG icons again from public/favicon.svg
+	node scripts/icons.js
+
 fix: format lint ## Format and lint all code
 
 check: build lint knip format-check test ## Run all checks (build with its type check, lint, knip, format, unit and component tests)
@@ -62,4 +65,4 @@ check: build lint knip format-check test ## Run all checks (build with its type 
 clean: ## Remove build and test outputs
 	rm -rf dist coverage playwright-report test-results
 
-.PHONY: default help install start start-lan build preview lint knip format format-check typecheck test test-watch test-e2e fix check clean
+.PHONY: default help install start start-lan build preview lint knip format format-check typecheck test test-watch test-e2e icons fix check clean

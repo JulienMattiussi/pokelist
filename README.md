@@ -8,6 +8,7 @@ Garder la liste de ses cartes Pokémon, possédées et recherchées, série par 
 - Saisie rapide par numéro : `25 26r 31x2 40-45`.
 - Une seule recherche pour les séries et les cartes, par nom ou numéro, fautes de frappe comprises.
 - Connexion Google facultative : les cartes sont synchronisées dans le Drive de chacun.
+- Installable sur téléphone et ordinateur, et utilisable sans réseau après une première visite.
 - Sans compte, elles restent dans le navigateur. Export et import dans un fichier.
 
 ## Démarrer

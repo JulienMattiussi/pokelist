@@ -7,6 +7,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:2526',
     locale: 'fr-FR',
+    /** It would fetch the pictures past the fake answers. Allowed in offline.spec.ts. */
+    serviceWorkers: 'block',
     trace: 'on-first-retry',
   },
   projects: [
