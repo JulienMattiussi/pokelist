@@ -3,8 +3,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
-/** Alphabets and font formats that the app never needs: fetched if ever asked for. */
-const LEFT_OUT = /\.woff$|-(cyrillic|cyrillic-ext|vietnamese|latin-ext)-/
+/** Never needed by the app itself: some alphabets and font formats, the picture of shared links. */
+const LEFT_OUT = /^og\.jpg$|\.woff$|-(cyrillic|cyrillic-ext|vietnamese|latin-ext)-/
 
 /** Writes the service worker next to the build, with the list of what it has to keep. */
 export function serviceWorker(): Plugin {

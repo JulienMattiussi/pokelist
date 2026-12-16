@@ -118,6 +118,9 @@ A pocket encyclopedia: red case, yellow keys, day sky (light theme) or starry
 night (dark). Colours and fonts are tokens in `index.css`; titles in Lilita One,
 text in Nunito, both bundled. No official logo nor drawing in the interface.
 
+`public/og.jpg` (1200 x 630) is the card of shared links, `docs/readme/` the pictures of
+the README: screenshots, to be made again when the look changes.
+
 ## Rules
 
 - One component per file, files under about 300 lines, no dead code (`make knip`).
